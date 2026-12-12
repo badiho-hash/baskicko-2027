@@ -227,12 +227,12 @@
           <div class="routeLinks"><a class="link" id="dayGoogleLink" href="https://www.google.com/maps/dir/Bilbao/San+Juan+de+Gaztelugatxe/Mundaka/Zumaia/Getaria/San+Sebastian/Pamplona/Monasterio+de+Piedra/Calatayud/Olite/Tafalla/Laguardia/Logrono/Vitoria-Gasteiz/Bilbao/" target="_blank" rel="noopener noreferrer">🗺️ Otevřít trasu v Google Maps ↗</a></div>
           <h3 style="margin-top:23px">Barevné úseky</h3>
           <div class="legend" style="margin-top:16px">
-            <div class="legendItem"><span class="lineSwatch" style="background:var(--d1)"></span> 8. 5. Bilbao → Gaztelugatxe → Mundaka → Zumaia → Getaria</div>
-            <div class="legendItem"><span class="lineSwatch" style="background:var(--d2)"></span> 9. 5. Getaria → San Sebastián → Pamplona</div>
-            <div class="legendItem"><span class="lineSwatch" style="background:var(--d3)"></span> 10. 5. Pamplona → Monasterio de Piedra → Nuévalos</div>
-            <div class="legendItem"><span class="lineSwatch" style="background:var(--d4)"></span> 11. 5. Nuévalos → Olite</div>
-            <div class="legendItem"><span class="lineSwatch" style="background:var(--d5)"></span> 12. 5. Olite → Laguardia</div>
-            <div class="legendItem"><span class="lineSwatch" style="background:var(--d6)"></span> 13. 5. Laguardia → Vitoria-Gasteiz → Bilbao</div>
+            <div class="legendItem"><span class="lineSwatch" style="background:var(--d1)"></span> 8. 5. Bilbao → Gaztelugatxe → Mundaka → Zumaia → Getaria → Zarautz</div>
+            <div class="legendItem"><span class="lineSwatch" style="background:var(--d2)"></span> 9. 5. Zarautz → San Sebastián → Pamplona</div>
+            <div class="legendItem"><span class="lineSwatch" style="background:var(--d3)"></span> 10. 5. Pamplona → Monasterio de Piedra → Calatayud</div>
+            <div class="legendItem"><span class="lineSwatch" style="background:var(--d4)"></span> 11. 5. Calatayud → Olite → Tafalla</div>
+            <div class="legendItem"><span class="lineSwatch" style="background:var(--d5)"></span> 12. 5. Tafalla → Laguardia → Logroño</div>
+            <div class="legendItem"><span class="lineSwatch" style="background:var(--d6)"></span> 13. 5. Logroño → Vitoria-Gasteiz → Bilbao</div>
           </div>
         </div>
       </div>
@@ -343,7 +343,6 @@
       sansebastian:[43.3183,-1.9812],
       pamplona:[42.8125,-1.6458],
       piedra:[41.1958,-1.7822],
-      nuevalos:[41.2136,-1.7897],
       calatayud:[41.3535,-1.6432],
       tafalla:[42.5260,-1.6731],
       logrono:[42.4664,-2.4456],
@@ -371,7 +370,6 @@
       sansebastian:'San Sebastián',
       pamplona:'Pamplona',
       piedra:'Monasterio de Piedra',
-      nuevalos:'Nuévalos',
       calatayud:'Calatayud',
       tafalla:'Tafalla',
       logrono:'Logroño',
@@ -407,6 +405,7 @@
 
     Object.keys(points).forEach(place => {
       const seg = daySegments.find(s => s.places.includes(place));
+      if(!seg) return; // Jen body skutečně zahrnuté do itineráře
       const marker = L.circleMarker(points[place], {
         radius: 7,
         color: '#ffffff',

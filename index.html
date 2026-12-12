@@ -125,6 +125,7 @@
     footer{background:var(--teal-dark);color:#dceceb;padding:28px 0}
     .footerInner{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     .disclaimer{font-size:.81rem;color:var(--muted)}
+    .staySummary{margin-bottom:20px}.stayHead{display:flex;justify-content:space-between;align-items:start;gap:12px;flex-wrap:wrap}.stayCard{overflow-wrap:anywhere}.booked{background:#e4f6e8;color:#14683d;border-radius:20px;padding:4px 10px;font-size:.73rem;font-weight:800}.price{font-size:1.55rem;font-weight:800;color:var(--teal-dark)}.price small{font-size:.85rem;font-weight:400;color:var(--muted)}.hotelIcon{display:grid;place-items:center;background:white;border:2px solid #14814e;border-radius:50%;box-shadow:0 2px 6px #0003;font-size:18px}
 
     @media (max-width: 900px){
       .mapShell{grid-template-columns:1fr}
@@ -153,7 +154,7 @@
     <div class="wrap">
       <div class="top">
         <div class="brand">✦ NAŠE ŠPANĚLSKO 2027</div>
-        <div class="pill">SPOLEČNÝ PLÁN · VERZE 3.2.1</div>
+        <div class="pill">SPOLEČNÝ PLÁN · VERZE 4.0</div>
       </div>
       <div class="heroInner">
         <div class="eyebrow">Roadtrip pro čtyři kamarády</div>
@@ -187,15 +188,15 @@
           <div class="date">Kde jsme v plánování</div>
           <h2>Aktuální přehled</h2>
         </div>
-        <span class="status">NÁVRH · NEREZERVOVÁNO</span>
+        <span class="status">7 NOCÍ REZERVOVÁNO</span>
       </div>
       <div class="summary">
         <div class="stat"><b>8 dní</b><span>7 nocí na trase</span></div>
         <div class="stat"><b>4 osoby</b><span>Společná cesta</span></div>
         <div class="stat"><b>6 dní</b><span>Půjčené auto</span></div>
-        <div class="stat"><b>1 noc</b><span>Nuévalos, 10. 5.</span></div>
+        <div class="stat"><b>1 noc</b><span>Calatayud, 10. 5.</span></div>
       </div>
-      <div class="notice"><strong>Novinka v trase:</strong> Na pondělí 10. 5. jsme přidali Monasterio de Piedra a přespání v Nuévalos. Kvůli tomu je jeden přejezd delší než původní limit 200 km, ale trasa pořád drží stejný počet dnů a dává logisticky smysl.</div>
+      <div class="notice"><strong>Potvrzeno:</strong> Máme rezervováno všech sedm nocí. Po Monasterio de Piedra 10. května přespíme v Calatayudu. Večerní zastávky jsou v Zarautzu, Pamploně, Tafalle a Logroñu.</div>
     </section>
 
     <section id="mapa">
@@ -223,7 +224,7 @@
             <button class="routeFilter" type="button" data-day="5" aria-pressed="false"><i class="routeDot" style="background:var(--d6)"></i>Čt 13. 5.</button>
           </div>
           <div id="selectedRoute" class="mapStatus" aria-live="polite"><strong>Celá cesta</strong>Všechny barevné trasy v jednom přehledu.</div>
-          <div class="routeLinks"><a class="link" id="dayGoogleLink" href="https://www.google.com/maps/dir/Bilbao/San+Juan+de+Gaztelugatxe/Mundaka/Zumaia/Getaria/San+Sebastian/Pamplona/Monasterio+de+Piedra/Nuevalos/Olite/Laguardia/Vitoria-Gasteiz/Bilbao/" target="_blank" rel="noopener noreferrer">🗺️ Otevřít trasu v Google Maps ↗</a></div>
+          <div class="routeLinks"><a class="link" id="dayGoogleLink" href="https://www.google.com/maps/dir/Bilbao/San+Juan+de+Gaztelugatxe/Mundaka/Zumaia/Getaria/San+Sebastian/Pamplona/Monasterio+de+Piedra/Calatayud/Olite/Tafalla/Laguardia/Logrono/Vitoria-Gasteiz/Bilbao/" target="_blank" rel="noopener noreferrer">🗺️ Otevřít trasu v Google Maps ↗</a></div>
           <h3 style="margin-top:23px">Barevné úseky</h3>
           <div class="legend" style="margin-top:16px">
             <div class="legendItem"><span class="lineSwatch" style="background:var(--d1)"></span> 8. 5. Bilbao → Gaztelugatxe → Mundaka → Zumaia → Getaria</div>
@@ -277,110 +278,9 @@
       <p class="disclaimer">Fotografie pocházejí z Wikimedia Commons. U každé fotografie je odkaz na autora a licenční podmínky. Pokud budeš chtít, můžu do další verze doplnit ještě pláže, bary nebo konkrétní tipy na zastávky u každého dne.</p>
     </section>
 
-    <section id="program">
-      <div class="date">Den po dni</div>
-      <h2>Náš plán cesty</h2>
-      <div class="grid">
-        <article class="card">
-          <div class="date">Pátek 7. května · Den 1</div>
-          <h3>Bilbao</h3>
-          <div class="route">✈️ Přílet a první večer</div>
-          <p class="dayText">Ubytování, procházka Casco Viejo, Plaza Nueva a první pintxos. Bez auta.</p>
-          <div class="tags"><span class="tag">🛏 Bilbao</span><span class="tag">🚶 Bez přejezdu</span></div>
-        </article>
+    <section id="program"><div class="date">Program 7.–14. května 2027</div><h2>Náš plán cesty – 8 dní</h2><div class="grid"><article class="card "><div class="date">Pá 7. 5. 2027 · Den 1</div><h3>Bilbao – přílet</h3><p class="dayText">Přílet, Casco Viejo, Plaza Nueva a pintxos. Bez půjčeného auta.</p><div class="tags"><span class="tag">🛏 NEW Apartamento céntrico P&amp;M · rezervováno</span></div></article><article class="card "><div class="date">So 8. 5. 2027 · Den 2</div><h3>Bilbao → Gaztelugatxe → Mundaka → Zumaia → Getaria → Zarautz</h3><p class="dayText">Vyzvednutí auta; pobřeží Baskicka, Gaztelugatxe, Mundaka, Zumaia a Getaria. Večer v Zarautzu.</p><div class="tags"><span class="tag">🛏 Ekia Pentsioa · rezervováno</span></div></article><article class="card "><div class="date">Ne 9. 5. 2027 · Den 3</div><h3>Zarautz → San Sebastián → Pamplona</h3><p class="dayText">Pláž La Concha, staré město San Sebastiánu a odpoledne přesun do Pamplony.</p><div class="tags"><span class="tag">🛏 Antique Pamplona Tres Reyes Apartments · rezervováno</span></div></article><article class="card featured"><div class="date">Po 10. 5. 2027 · Den 4</div><h3>Pamplona → Monasterio de Piedra → Calatayud</h3><p class="dayText">Dopoledne delší přejezd, prohlídka vodopádů a jeskyní Monasterio de Piedra. Večer v Calatayudu.</p><div class="tags"><span class="tag">🛏 Nuevo Apartamento en Calatayud · rezervováno</span></div><div class="links"><a class="link" href="https://monasteriopiedra.com/entradas/" target="_blank" rel="noopener noreferrer">Vstupenky do parku ↗</a></div></article><article class="card "><div class="date">Út 11. 5. 2027 · Den 5</div><h3>Calatayud → Olite → Tafalla</h3><p class="dayText">Zpátky do Navarry přes královský palác v Olite; přespání v Tafalle.</p><div class="tags"><span class="tag">🛏 Hostal Ainhoa · rezervováno</span></div></article><article class="card "><div class="date">St 12. 5. 2027 · Den 6</div><h3>Tafalla → Laguardia → Logroño</h3><p class="dayText">Vinařská oblast Rioja, zastávka v Laguardii a večer tapas v Logroñu.</p><div class="tags"><span class="tag">🛏 MURALLAS DE REVELIN &amp; LAUREL · rezervováno</span></div></article><article class="card "><div class="date">Čt 13. 5. 2027 · Den 7</div><h3>Logroño → Vitoria-Gasteiz → Bilbao</h3><p class="dayText">Historické centrum Vitoria-Gasteiz, návrat do Bilbaa a vrácení auta.</p><div class="tags"><span class="tag">🛏 2 Habitaciones privadas con 1 baño privado, salon y cocina · rezervováno</span></div></article><article class="card "><div class="date">Pá 14. 5. 2027 · Den 8</div><h3>Bilbao – odlet</h3><p class="dayText">Odjezd z ubytování a transfer na letiště podle letu.</p><div class="tags"><span class="tag">✈️ Odlet domů</span></div></article></div><p class="disclaimer">Trasy a časy jízdy jsou plánovací. Silniční mapa využívá externí routování.</p></section>
 
-        <article class="card">
-          <div class="date">Sobota 8. května · Den 2</div>
-          <h3>Bilbao → Gaztelugatxe → Mundaka → Zumaia → Getaria</h3>
-          <div class="route">🌊 Pobřeží Baskicka</div>
-          <p class="dayText">Vyzvednutí auta, dramatické pobřeží a rybářská města. Útesy flysch v Zumaie, večer Getaria.</p>
-          <div class="tags"><span class="tag">🛏 Getaria / Zumaia</span><span class="tag">🚗 ~140–170 km</span></div>
-        </article>
-
-        <article class="card">
-          <div class="date">Neděle 9. května · Den 3</div>
-          <h3>Getaria → San Sebastián → Pamplona</h3>
-          <div class="route">🏖️ Pláž, město a pintxos</div>
-          <p class="dayText">La Concha, staré město San Sebastiánu a odpoledne přesun do Pamplony.</p>
-          <div class="tags"><span class="tag">🛏 Pamplona</span><span class="tag">🚗 ~115–135 km</span></div>
-        </article>
-
-        <article class="card featured">
-          <div class="dayHeader">
-            <div>
-              <div class="date">Pondělí 10. května · Den 4</div>
-              <h3>Pamplona → Monasterio de Piedra → Nuévalos</h3>
-            </div>
-            <span class="status">NOVĚ</span>
-          </div>
-          <div class="route">💦 Vodopády a jeskyně</div>
-          <p class="dayText">Ráno odjezd z Pamplony, pak zhruba 3,5–4 hodiny v přírodním parku. Večer přespání v Nuévalos. <strong>Delší přejezd než obvykle.</strong></p>
-          <div class="tags"><span class="tag">🛏 Nuévalos</span><span class="tag">🚗 ~230–240 km</span></div>
-          <div class="links"><a class="link" href="https://monasteriopiedra.com/entradas/" target="_blank" rel="noopener noreferrer">Oficiální vstupenky ↗</a></div>
-        </article>
-
-        <article class="card">
-          <div class="date">Úterý 11. května · Den 5</div>
-          <h3>Nuévalos → Olite</h3>
-          <div class="route">🏰 Královský palác</div>
-          <p class="dayText">Přejezd zpátky do Navarry, středověký palác a historické centrum Olite.</p>
-          <div class="tags"><span class="tag">🛏 Olite</span><span class="tag">🚗 ~195–205 km</span></div>
-        </article>
-
-        <article class="card">
-          <div class="date">Středa 12. května · Den 6</div>
-          <h3>Olite → Laguardia</h3>
-          <div class="route">🍇 Vinice a opevněné město</div>
-          <p class="dayText">Příjemnější den s kratším přejezdem, malebné městečko, případně návštěva vinného sklepa.</p>
-          <div class="tags"><span class="tag">🛏 Laguardia</span><span class="tag">🚗 ~100 km</span></div>
-        </article>
-
-        <article class="card">
-          <div class="date">Čtvrtek 13. května · Den 7</div>
-          <h3>Laguardia → Vitoria-Gasteiz → Bilbao</h3>
-          <div class="route">🏘️ Poslední den s autem</div>
-          <p class="dayText">Prohlídka historického města Vitoria-Gasteiz, návrat do Bilbaa a vrácení auta.</p>
-          <div class="tags"><span class="tag">🛏 Bilbao</span><span class="tag">🚗 ~130–150 km</span></div>
-        </article>
-
-        <article class="card">
-          <div class="date">Pátek 14. května · Den 8</div>
-          <h3>Bilbao → domů</h3>
-          <div class="route">✈️ Odlet</div>
-          <p class="dayText">Snídaně a přesun na letiště podle času odletu.</p>
-          <div class="tags"><span class="tag">🚕 Transfer na letiště</span></div>
-        </article>
-      </div>
-      <p class="disclaimer">Kilometry jsou orientační a budou ještě upřesněny podle konkrétních zastávek a navigace. Celý plán je pracovní návrh.</p>
-    </section>
-
-    <section id="ubytovani">
-      <div class="date">Noclehy</div>
-      <h2>Co potřebujeme zarezervovat</h2>
-      <div class="grid">
-        <div class="card">
-          <h3>📍 Nuévalos · 10.–11. května</h3>
-          <p>Jeden čtyřlůžkový pokoj pro čtyři dospělé. <strong>Rozpočet do 120 € celkem za noc.</strong> Ideálně jednoduchý soukromý penzion, ne hotel ani celý dům.</p>
-          <span class="status">VOLNO A CENA NEOVĚŘENY</span>
-          <div class="links">
-            <a class="link" href="https://www.booking.com/hotel/es/las-rumbas.es.html" target="_blank" rel="noopener noreferrer">Hostal Las Rumbas ↗</a>
-            <a class="link" href="https://www.lagoresort.com/" target="_blank" rel="noopener noreferrer">Lago Resort ↗</a>
-          </div>
-        </div>
-        <div class="card">
-          <h3>📍 Ostatní noci</h3>
-          <ul class="list">
-            <li>7. 5. Bilbao</li>
-            <li>8. 5. Getaria / Zumaia</li>
-            <li>9. 5. Pamplona</li>
-            <li>11. 5. Olite</li>
-            <li>12. 5. Laguardia</li>
-            <li>13. 5. Bilbao</li>
-          </ul>
-          <p class="small">Konkrétní ubytování a ceny ještě doplníme.</p>
-        </div>
-      </div>
-    </section>
+    <section id="ubytovani"><div class="date">Sedm potvrzených rezervací</div><h2>Naše ubytování</h2><div class="summary staySummary"><div class="stat"><b id="stayTotal">1 154,60 €</b><span>celková cena za 7 nocí</span></div><div class="stat"><b id="stayPerPerson">288,65 €</b><span>na osobu</span></div><div class="stat"><b id="stayAverage">164,94 €</b><span>průměr za noc</span></div><div class="stat"><b>7 / 7</b><span>ubytování rezervována</span></div></div><div class="grid"><article class="card stayCard"><div class="date">7.–8. 5. 2027 · Bilbao</div><div class="stayHead"><h3>NEW Apartamento céntrico P&amp;M</h3><span class="booked">✓ REZERVOVÁNO</span></div><p>📍 Elcano Kalea 28, 1 E, 48008 Bilbao, Španělsko</p><p><strong>Příjezd:</strong> 15:00–20:00 · <strong>Odjezd:</strong> 8:00–11:00</p><p class="small">Apartmán se 2 ložnicemi · 4 dospělí</p><p class="price">172,00 € <small>celkem · 43,00 € / osoba</small></p><div class="links"><a class="link" target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/search/?api=1&amp;query=Elcano%20Kalea%2028%2C%201%20E%2C%2048008%20Bilbao%2C%20%C5%A0pan%C4%9Blsko">📍 Navigovat na adresu ↗</a></div></article><article class="card stayCard"><div class="date">8.–9. 5. 2027 · Zarautz</div><div class="stayHead"><h3>Ekia Pentsioa</h3><span class="booked">✓ REZERVOVÁNO</span></div><p>📍 Elizaurrea 3 - 2, 20800 Zarautz, Španělsko</p><p><strong>Příjezd:</strong> 15:00–23:00 · <strong>Odjezd:</strong> 8:00–11:00</p><p class="small">2 pokoje (oddělená a manželská postel) · 4 dospělí</p><p class="price">302,10 € <small>celkem · 75,53 € / osoba</small></p><div class="links"><a class="link" target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/search/?api=1&amp;query=Elizaurrea%203%20-%202%2C%2020800%20Zarautz%2C%20%C5%A0pan%C4%9Blsko">📍 Navigovat na adresu ↗</a></div></article><article class="card stayCard"><div class="date">9.–10. 5. 2027 · Pamplona</div><div class="stayHead"><h3>Antique Pamplona Tres Reyes Apartments</h3><span class="booked">✓ REZERVOVÁNO</span></div><p>📍 Calle Dormitalería 18, 31001 Pamplona, Španělsko</p><p><strong>Příjezd:</strong> 14:00–22:00 · <strong>Odjezd:</strong> 8:00–11:00</p><p class="small">Apartmán Superior · 4 dospělí</p><p class="price">143,10 € <small>celkem · 35,78 € / osoba</small></p><div class="links"><a class="link" target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/search/?api=1&amp;query=Calle%20Dormitaler%C3%ADa%2018%2C%2031001%20Pamplona%2C%20%C5%A0pan%C4%9Blsko">📍 Navigovat na adresu ↗</a></div></article><article class="card stayCard"><div class="date">10.–11. 5. 2027 · Calatayud</div><div class="stayHead"><h3>Nuevo Apartamento en Calatayud</h3><span class="booked">✓ REZERVOVÁNO</span></div><p>📍 Av. Pascual Marquina 15G, Bloque 3, 2º Izquierda, 50300 Calatayud, Španělsko</p><p><strong>Příjezd:</strong> 16:00–24:00 · <strong>Odjezd:</strong> do 12:00</p><p class="small">Apartmán se 2 pokoji · 4 dospělí</p><p class="price">134,40 € <small>celkem · 33,60 € / osoba</small></p><div class="links"><a class="link" target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/search/?api=1&amp;query=Av.%20Pascual%20Marquina%2015G%2C%20Bloque%203%2C%202%C2%BA%20Izquierda%2C%2050300%20Calatayud%2C%20%C5%A0pan%C4%9Blsko">📍 Navigovat na adresu ↗</a></div></article><article class="card stayCard"><div class="date">11.–12. 5. 2027 · Tafalla</div><div class="stayHead"><h3>Hostal Ainhoa</h3><span class="booked">✓ REZERVOVÁNO</span></div><p>📍 Calle la Plana 30 Bajo, 31300 Tafalla, Španělsko</p><p><strong>Příjezd:</strong> 15:00–22:00 · <strong>Odjezd:</strong> 8:00–11:00</p><p class="small">2 dvoulůžkové pokoje s oddělenými postelemi · 4 dospělí</p><p class="price">146,00 € <small>celkem · 36,50 € / osoba</small></p><p class="small">Snídaně za příplatek 8 € na osobu.</p><div class="links"><a class="link" target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/search/?api=1&amp;query=Calle%20la%20Plana%2030%20Bajo%2C%2031300%20Tafalla%2C%20%C5%A0pan%C4%9Blsko">📍 Navigovat na adresu ↗</a></div></article><article class="card stayCard"><div class="date">12.–13. 5. 2027 · Logroño</div><div class="stayHead"><h3>MURALLAS DE REVELIN &amp; LAUREL -casco antiguo-</h3><span class="booked">✓ REZERVOVÁNO</span></div><p>📍 Calle Norte, 26001 Logroño, Španělsko</p><p><strong>Příjezd:</strong> 15:30–23:30 · <strong>Odjezd:</strong> 10:30–11:00</p><p class="small">Apartmán Superior · 4 dospělí</p><p class="price">117,00 € <small>celkem · 29,25 € / osoba</small></p><p class="small">Noční klid v budově 21:00–9:00.</p><div class="links"><a class="link" target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/search/?api=1&amp;query=Calle%20Norte%2C%2026001%20Logro%C3%B1o%2C%20%C5%A0pan%C4%9Blsko">📍 Navigovat na adresu ↗</a></div></article><article class="card stayCard"><div class="date">13.–14. 5. 2027 · Bilbao</div><div class="stayHead"><h3>2 Habitaciones privadas con 1 baño privado, salon y cocina</h3><span class="booked">✓ REZERVOVÁNO</span></div><p>📍 Calle Somera 18-3o, 48005 Bilbao, Španělsko</p><p><strong>Příjezd:</strong> 15:00–22:00 · <strong>Odjezd:</strong> 8:00–11:00</p><p class="small">Apartmán se 2 ložnicemi · 4 dospělí</p><p class="price">140,00 € <small>celkem · 35,00 € / osoba</small></p><div class="links"><a class="link" target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/search/?api=1&amp;query=Calle%20Somera%2018-3o%2C%2048005%20Bilbao%2C%20%C5%A0pan%C4%9Blsko">📍 Navigovat na adresu ↗</a></div></article></div><p class="disclaimer">Značky 🛏 na mapě ukazují pouze orientační polohu města, ne přesnou budovu. Tlačítka Navigovat používají adresy z rezervací. Web neobsahuje rezervační PIN ani platební údaje.</p></section>
 
     <section id="zmeny">
       <div class="sectionHead">
@@ -391,7 +291,7 @@
         <button class="copyBtn" type="button" onclick="copyLink(this)">🔗 Kopírovat odkaz</button>
       </div>
       <div class="card">
-        <div class="timeline">
+        <div class="timeline"><div class="update"><strong>12. prosince 2026 – Potvrzena všechna ubytování.</strong><div class="small">Doplněno všech 7 rezervovaných noclehů, jejich adresy, ceny a časy příjezdu a odjezdu. Trasy upraveny podle skutečných měst přespání.</div></div>
           <div class="update">
             <strong>17. 11. 2026 — první zveřejněný návrh</strong>
             <div class="small">Zařazeno Monasterio de Piedra na 10. 5. a nocleh v Nuévalos. Přestavěna trasa tak, aby měla 8 dní a končila v Bilbau.</div>
@@ -417,7 +317,7 @@
   <footer>
     <div class="wrap footerInner">
       <div>✦ Naše Španělsko 2027</div>
-      <div>Pracovní plán pro 4 kamarády · Naposledy upraveno 17. 11. 2026 · verze s ovládáním mapy</div>
+      <div>Pracovní plán pro 4 kamarády · Naposledy upraveno 12. 12. 2026 · verze s ovládáním mapy</div>
     </div>
   </footer>
 
@@ -439,22 +339,26 @@
       mundaka:[43.4072,-2.6985],
       zumaia:[43.2946,-2.2567],
       getaria:[43.3036,-2.2044],
+      zarautz:[43.2845,-2.1699],
       sansebastian:[43.3183,-1.9812],
       pamplona:[42.8125,-1.6458],
       piedra:[41.1958,-1.7822],
       nuevalos:[41.2136,-1.7897],
+      calatayud:[41.3535,-1.6432],
+      tafalla:[42.5260,-1.6731],
+      logrono:[42.4664,-2.4456],
       olite:[42.4819,-1.6517],
       laguardia:[42.5547,-2.5844],
       vitoria:[42.8467,-2.6716]
     };
 
     const daySegments = [
-      {label:'8. 5.', color:getComputedStyle(document.documentElement).getPropertyValue('--d1').trim(), places:['bilbao','gaztelugatxe','mundaka','zumaia','getaria']},
-      {label:'9. 5.', color:getComputedStyle(document.documentElement).getPropertyValue('--d2').trim(), places:['getaria','sansebastian','pamplona']},
-      {label:'10. 5.', color:getComputedStyle(document.documentElement).getPropertyValue('--d3').trim(), places:['pamplona','piedra','nuevalos']},
-      {label:'11. 5.', color:getComputedStyle(document.documentElement).getPropertyValue('--d4').trim(), places:['nuevalos','olite']},
-      {label:'12. 5.', color:getComputedStyle(document.documentElement).getPropertyValue('--d5').trim(), places:['olite','laguardia']},
-      {label:'13. 5.', color:getComputedStyle(document.documentElement).getPropertyValue('--d6').trim(), places:['laguardia','vitoria','bilbao']}
+      {label:'8. 5.', color:getComputedStyle(document.documentElement).getPropertyValue('--d1').trim(), places:['bilbao','gaztelugatxe','mundaka','zumaia','getaria','zarautz']},
+      {label:'9. 5.', color:getComputedStyle(document.documentElement).getPropertyValue('--d2').trim(), places:['zarautz','sansebastian','pamplona']},
+      {label:'10. 5.', color:getComputedStyle(document.documentElement).getPropertyValue('--d3').trim(), places:['pamplona','piedra','calatayud']},
+      {label:'11. 5.', color:getComputedStyle(document.documentElement).getPropertyValue('--d4').trim(), places:['calatayud','olite','tafalla']},
+      {label:'12. 5.', color:getComputedStyle(document.documentElement).getPropertyValue('--d5').trim(), places:['tafalla','laguardia','logrono']},
+      {label:'13. 5.', color:getComputedStyle(document.documentElement).getPropertyValue('--d6').trim(), places:['logrono','vitoria','bilbao']}
     ];
 
     const labels = {
@@ -463,10 +367,14 @@
       mundaka:'Mundaka',
       zumaia:'Zumaia',
       getaria:'Getaria',
+      zarautz:'Zarautz',
       sansebastian:'San Sebastián',
       pamplona:'Pamplona',
       piedra:'Monasterio de Piedra',
       nuevalos:'Nuévalos',
+      calatayud:'Calatayud',
+      tafalla:'Tafalla',
+      logrono:'Logroño',
       olite:'Olite',
       laguardia:'Laguardia',
       vitoria:'Vitoria-Gasteiz'
@@ -489,12 +397,12 @@
     const fullGoogleLink = dayLinkEl.href;
 
     const dayDescriptions = [
-      'Bilbao → Gaztelugatxe → Mundaka → Zumaia → Getaria',
-      'Getaria → San Sebastián → Pamplona',
-      'Pamplona → Monasterio de Piedra → Nuévalos',
-      'Nuévalos → Olite',
-      'Olite → Laguardia',
-      'Laguardia → Vitoria-Gasteiz → Bilbao'
+      'Bilbao → Gaztelugatxe → Mundaka → Zumaia → Getaria → Zarautz',
+      'Zarautz → San Sebastián → Pamplona',
+      'Pamplona → Monasterio de Piedra → Calatayud',
+      'Calatayud → Olite → Tafalla',
+      'Tafalla → Laguardia → Logroño',
+      'Logroño → Vitoria-Gasteiz → Bilbao'
     ];
 
     Object.keys(points).forEach(place => {
@@ -509,6 +417,19 @@
       markerLayers.set(place,marker);
     });
 
+    const confirmedLodgings=[{"date":"7.–8. 5.","name":"NEW Apartamento céntrico P&M","address":"Elcano Kalea 28, 1 E, 48008 Bilbao, Španělsko","price":172,"place":"bilbao"},{"date":"8.–9. 5.","name":"Ekia Pentsioa","address":"Elizaurrea 3 - 2, 20800 Zarautz, Španělsko","price":302.1,"place":"zarautz"},{"date":"9.–10. 5.","name":"Antique Pamplona Tres Reyes Apartments","address":"Calle Dormitalería 18, 31001 Pamplona, Španělsko","price":143.1,"place":"pamplona"},{"date":"10.–11. 5.","name":"Nuevo Apartamento en Calatayud","address":"Av. Pascual Marquina 15G, Bloque 3, 2º Izquierda, 50300 Calatayud, Španělsko","price":134.4,"place":"calatayud"},{"date":"11.–12. 5.","name":"Hostal Ainhoa","address":"Calle la Plana 30 Bajo, 31300 Tafalla, Španělsko","price":146,"place":"tafalla"},{"date":"12.–13. 5.","name":"MURALLAS DE REVELIN & LAUREL -casco antiguo-","address":"Calle Norte, 26001 Logroño, Španělsko","price":117,"place":"logrono"},{"date":"13.–14. 5.","name":"2 Habitaciones privadas con 1 baño privado, salon y cocina","address":"Calle Somera 18-3o, 48005 Bilbao, Španělsko","price":140,"place":"bilbao"}];
+    const euro=x=>new Intl.NumberFormat('cs-CZ',{style:'currency',currency:'EUR'}).format(x);
+    const totalPrice=confirmedLodgings.reduce((a,x)=>a+x.price,0);
+    document.getElementById('stayTotal').textContent=euro(totalPrice);
+    document.getElementById('stayPerPerson').textContent=euro(totalPrice/4);
+    document.getElementById('stayAverage').textContent=euro(totalPrice/confirmedLodgings.length);
+    const hotelMarkers=confirmedLodgings.map(stay=>{
+      const marker=L.marker(points[stay.place],{icon:L.divIcon({className:'hotelIcon',html:'🛏️',iconSize:[32,32],iconAnchor:[16,16]})});
+      const safe=t=>String(t).replaceAll('&','&amp;').replaceAll('<','&lt;');
+      const nav='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(stay.address);
+      marker.bindPopup('<strong>'+safe(stay.name)+'</strong><br>'+safe(stay.date)+'<br>'+safe(stay.address)+'<br><em>Orientační poloha města, ne konkrétní budovy</em><br><a target="_blank" rel="noopener noreferrer" href="'+nav+'">Navigovat ↗</a>');
+      marker.addTo(map); return marker;
+    });
     function addFallbackLine(seg){
       return L.polyline(seg.places.map(p => points[p]), {
         color:seg.color, weight:6, opacity:.85, dashArray:'8 8', lineCap:'round'
@@ -524,6 +445,10 @@
         else if(map.hasLayer(layer)) map.removeLayer(layer);
       });
       const visiblePlaces = all ? new Set(Object.keys(points)) : new Set(daySegments[activeIndex].places);
+      hotelMarkers.forEach((marker,index)=>{
+        const visible=all || index===activeIndex || index===activeIndex+1;
+        if(visible){if(!map.hasLayer(marker)) marker.addTo(map);}else if(map.hasLayer(marker))map.removeLayer(marker);
+      });
       markerLayers.forEach((marker,place) => {
         if(visiblePlaces.has(place)){if(!map.hasLayer(marker)) marker.addTo(map);}
         else if(map.hasLayer(marker)) map.removeLayer(marker);

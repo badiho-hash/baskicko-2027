@@ -173,7 +173,7 @@
     <div class="wrap">
       <div class="top">
         <div class="brand">✦ NAŠE ŠPANĚLSKO 2027</div>
-        <div class="pill">SPOLEČNÝ PLÁN · VERZE 4.1</div>
+        <div class="pill">SPOLEČNÝ PLÁN · VERZE 4.2</div>
       </div>
       <div class="heroInner">
         <div class="eyebrow">Roadtrip pro čtyři kamarády</div>
@@ -252,7 +252,8 @@
             <div class="legendItem"><span class="lineSwatch" style="background:var(--d4)"></span> 11. 5. Calatayud → Olite → Tafalla</div>
             <div class="legendItem"><span class="lineSwatch" style="background:var(--d5)"></span> 12. 5. Tafalla → Laguardia → Logroño</div>
             <div class="legendItem"><span class="lineSwatch" style="background:var(--d6)"></span> 13. 5. Logroño → Vitoria-Gasteiz → Bilbao</div>
-            <div class="legendItem"><span class="altLegendSymbol" aria-hidden="true"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="white" d="M3 4h2v8h14V7h2v13h-2v-3H5v3H3V4zm4 4c0-1.1.9-2 2-2h3c1.1 0 2 .9 2 2v3H7V8zm9 1h2v2h-2V9z"/></svg></span> Alternativní ubytování (černý bod, mimo hlavní trasu)</div>
+            <div class="legendItem"><span class="lineSwatch" style="background:#111111"></span> 8. 5. ALTERNATIVA: Zarautz → San Sebastián (černý přerušovaný silniční úsek)</div>
+            <div class="legendItem"><span class="altLegendSymbol" aria-hidden="true"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="white" d="M3 4h2v8h14V7h2v13h-2v-3H5v3H3V4zm4 4c0-1.1.9-2 2-2h3c1.1 0 2 .9 2 2v3H7V8zm9 1h2v2h-2V9z"/></svg></span> Alternativní ubytování (černý bod na konci alternativního úseku)</div>
           </div>
         </div>
       </div>
@@ -325,7 +326,7 @@
         <button class="copyBtn" type="button" onclick="copyLink(this)">🔗 Kopírovat odkaz</button>
       </div>
       <div class="card">
-        <div class="timeline"><div class="update"><strong>13. prosince 2026 – Alternativní ubytování San Sebastián</strong><div class="small">K sobotě 8. 5. přidána samostatná červeně označená rezervovaná alternativa v San Sebastiánu a její černý bod na mapě. Hlavní nocleh v Zarautzu i celkový rozpočet zůstávají beze změny.</div></div><div class="update"><strong>12. prosince 2026 – Potvrzena všechna ubytování.</strong><div class="small">Doplněno všech 7 rezervovaných noclehů, jejich adresy, ceny a časy příjezdu a odjezdu. Trasy upraveny podle skutečných měst přespání.</div></div>
+        <div class="timeline"><div class="update"><strong>13. prosince 2026 – Černá alternativní silniční trasa</strong><div class="small">Na mapě je samostatný černý úsek ze Zarautzu k rezervované alternativě v San Sebastiánu, viditelný při výběru 8. 5. nebo celé trasy. Původní trasa beze změny.</div></div><div class="update"><strong>13. prosince 2026 – Alternativní ubytování San Sebastián</strong><div class="small">K sobotě 8. 5. přidána samostatná červeně označená rezervovaná alternativa v San Sebastiánu a její černý bod na mapě. Hlavní nocleh v Zarautzu i celkový rozpočet zůstávají beze změny.</div></div><div class="update"><strong>12. prosince 2026 – Potvrzena všechna ubytování.</strong><div class="small">Doplněno všech 7 rezervovaných noclehů, jejich adresy, ceny a časy příjezdu a odjezdu. Trasy upraveny podle skutečných měst přespání.</div></div>
           <div class="update">
             <strong>17. 11. 2026 — první zveřejněný návrh</strong>
             <div class="small">Zařazeno Monasterio de Piedra na 10. 5. a nocleh v Nuévalos. Přestavěna trasa tak, aby měla 8 dní a končila v Bilbau.</div>
@@ -473,6 +474,41 @@
     alternativeMarker.bindPopup('<div class="altMapPopup"><span class="altPopBadge">ALTERNATIVNÍ UBYTOVÁNÍ</span><br><strong>Confortable y luminoso alojamiento exterior en San Sebastián</strong><br>8.–9. 5. 2027 · Rezervováno jako alternativa<br><strong>296 € / 7 246,67 Kč celkem</strong><br><a target="_blank" rel="noopener noreferrer" href="https://www.booking.com/hotel/es/confortable-y-luminoso-alojamiento-exterior-en-san-sebastian.html">Booking.com ↗</a> · <a target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/search/?api=1&query=43.312550%2C-1.956083">Navigovat ↗</a></div>');
     alternativeMarker.addTo(map);
 
+    // Alternativní příjezd 8. 5. z hlavního noclehu Zarautz do San Sebastiánu.
+    // Vykreslí se černě; hlavní trasy a jejich silniční geometrie zůstávají nedotčeny.
+    let alternativeRoadLayer=null;
+    function updateAlternativeRoadVisibility(){
+      if(!alternativeRoadLayer)return;
+      const visible=selectedDay==='all'||selectedDay==='0';
+      if(visible&&!map.hasLayer(alternativeRoadLayer))alternativeRoadLayer.addTo(map);
+      else if(!visible&&map.hasLayer(alternativeRoadLayer))map.removeLayer(alternativeRoadLayer);
+      if(visible&&alternativeRoadLayer.bringToFront)alternativeRoadLayer.bringToFront();
+      if(map.hasLayer(alternativeMarker))alternativeMarker.setZIndexOffset(1000);
+    }
+    async function addAlternativeRoadRoute(){
+      const start=points.zarautz;
+      const end=alternativeCoords;
+      const coords=[start,end].map(([lat,lon])=>lon+','+lat).join(';');
+      const url='https://router.project-osrm.org/route/v1/driving/'+coords+'?overview=full&geometries=geojson&steps=false';
+      try{
+        const response=await fetch(url,{headers:{Accept:'application/json'}});
+        if(!response.ok)throw Error('HTTP '+response.status);
+        const data=await response.json();
+        if(data.code!=='Ok'||!data.routes?.[0]?.geometry)throw Error('Silniční geometrie není dostupná');
+        alternativeRoadLayer=L.geoJSON(data.routes[0].geometry,{
+          style:{color:'#111111',weight:6,opacity:1,lineCap:'round',lineJoin:'round',dashArray:'10 7'}
+        });
+      }catch(error){
+        console.warn('Alternativní silniční trasa se nenačetla:',error);
+        alternativeRoadLayer=L.polyline([start,end],{
+          color:'#111111',weight:5,opacity:.85,dashArray:'3 9'
+        }).bindTooltip('Náhradní spojnice: trasu po silnicích se nepodařilo načíst');
+      }
+      alternativeRoadLayer.bindPopup('<strong>ALTERNATIVNÍ TRASA · 8. 5.</strong><br>Zarautz → San Sebastián (Castilla Kalea 10)<br><em>Nejde o součást hlavní trasy.</em>');
+      updateAlternativeRoadVisibility();
+      if(selectedDay==='0')showSelection(true);
+    }
+
     function addFallbackLine(seg){
       return L.polyline(seg.places.map(p => points[p]), {
         color:seg.color, weight:6, opacity:.85, dashArray:'8 8', lineCap:'round'
@@ -488,6 +524,7 @@
         else if(map.hasLayer(layer)) map.removeLayer(layer);
       });
       const visiblePlaces = all ? new Set(Object.keys(points)) : new Set(daySegments[activeIndex].places);
+      updateAlternativeRoadVisibility();
       // Alternativa se ukazuje na celé mapě nebo při volbě soboty 8. 5.
       if(all || activeIndex===0){if(!map.hasLayer(alternativeMarker)) alternativeMarker.addTo(map);}
       else if(map.hasLayer(alternativeMarker)) map.removeLayer(alternativeMarker);
@@ -520,7 +557,10 @@
         else {
           const layer=routeLayers[activeIndex];
           bounds=layer && layer.getBounds ? L.latLngBounds(layer.getBounds().getSouthWest(),layer.getBounds().getNorthEast()) : L.latLngBounds(daySegments[activeIndex].places.map(p=>points[p]));
-          if(activeIndex===0) bounds.extend(alternativeCoords);
+          if(activeIndex===0){
+            bounds.extend(alternativeCoords);
+            if(alternativeRoadLayer&&alternativeRoadLayer.getBounds)bounds.extend(alternativeRoadLayer.getBounds());
+          }
         }
         if(bounds.isValid()) map.fitBounds(bounds.pad(.12),{animate:true,maxZoom:12});
       }
@@ -561,6 +601,7 @@
     }
 
     Promise.all(daySegments.map(addRoadRoute)).then(()=>showSelection(true));
+    addAlternativeRoadRoute();
 
   </script>
 </body>

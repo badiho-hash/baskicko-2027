@@ -1,7 +1,7 @@
 # PROJECT_STATUS — Baskicko květen 2027
 
 **Poslední aktualizace:** 16. 12. 2026  
-**Stav dokumentu:** v1.0 — první předávací souhrn, ověřený vůči dostupnému repozitáři a projektové komunikaci.  
+**Stav dokumentu:** v1.1 — rozšířený souhrn po zavedení AGENTS.md a CHANGELOG.md; původní platná rozhodnutí zachována.  
 **Autoritativní zdroj implementace:** `main/index.html` v [badiho-hash/baskicko-2027](https://github.com/badiho-hash/baskicko-2027).  
 **Web:** https://badiho-hash.github.io/baskicko-2027/  
 **DŮLEŽITÉ:** Toto je **veřejný** dokument ve veřejném repozitáři. Nezapisovat sem PIN, čísla rezervací, soukromé kontakty, jména rezervujících, přístupové kódy ani platební informace.
@@ -81,15 +81,28 @@ Hlavní součet **1 154,60 €**, **288,65 € / osoba**, průměrně **164,94 �
 8. Přidání červeně odlišené rezervované alternativy v San Sebastiánu s černým mapovým bodem a samostatnou černou trasou ze Zarautzu (verze 4.2).
 9. Ověření úspěšného nasazení posledního commitu verze 4.2 na GitHub Pages.
 10. Inicializace této kontinuity založením `PROJECT_STATUS.md` dne 16. 12. 2026.
+11. Dokončení druhé fáze kontinuity: závazný `AGENTS.md`, chronologický `CHANGELOG.md` a doplněný `PROJECT_STATUS.md` dne 16. 12. 2026. **Funkční kód se neměnil.**
 
-## 5. Aktuální soubory, verze a odkazy
+## 5. Architektura a aktuální soubory, verze a odkazy
+
+**Architektura aplikace (ověřeno v repozitáři 16. 12. 2026):**
+- Statický web ve veřejném repozitáři GitHub, větev `main`, nasazení přes GitHub Pages (workflow „pages build and deployment“).
+- Produkční vstup je kořenový `index.html`, kde jsou společně HTML, CSS a JavaScript.
+- Interaktivní mapa používá **Leaflet 1.9.4**, mapové dlaždice **OpenStreetMap** a silniční geometrii přes veřejné demo **OSRM**. Při výpadku routování může web kreslit pouze orientační náhradní spojnici.
+- Data o dni, trase, ceně a noclezích jsou přímo v `index.html`; **nejde o oddělenou databázi ani redakční systém**.
+- Galerie načítá externí fotografie; fungování těchto externích služeb nebylo při dokumentačním úkolu kompletně testováno.
+- Pro správu dalších změn jsou v kořeni soubory `AGENTS.md` (pravidla), `PROJECT_STATUS.md` (poslední stav) a `CHANGELOG.md` (historie).
+- **Veřejnost:** i markdownové soubory jsou veřejně čitelné na GitHubu a mohou být vystaveny přes GitHub Pages. Nesmí se do nich přidávat soukromé údaje.
+
 
 | Soubor / místo | Platný stav | Význam |
 |---|---|---|
 | `main/index.html` | **v4.2**, aktuální kód; Git blob v okamžiku kontroly `7b43be0ceb1540495975f8c13e1e8d40b203afd4` | **Jediný hlavní soubor aplikace**, měnit cíleně |
 | `main/README.md` | současný krátký popis projektu | Nepotřebuje měnit |
 | `main/index (1).html` | starší duplicitní soubor; aktuálně není entry point GitHub Pages | Nepoužívat místo `index.html`, nemaž bez výslovného zadání |
-| `main/PROJECT_STATUS.md` | **v1.0**, tento dokument | Autoritativní předávací souhrn po jeho založení |
+| `main/PROJECT_STATUS.md` | **v1.1**, tento dokument | Jediný platný předávací souhrn |
+| `main/AGENTS.md` | **v1.0**, nově zaveden | Závazné postupy a ochrana kontinuity |
+| `main/CHANGELOG.md` | **v1.0**, nově zaveden | Chronologický přehled provedených změn |
 
 - Repozitář: https://github.com/badiho-hash/baskicko-2027
 - Produkční web: https://badiho-hash.github.io/baskicko-2027/
@@ -131,20 +144,40 @@ Hlavní součet **1 154,60 €**, **288,65 € / osoba**, průměrně **164,94 �
 - Prodloužené denní přesuny při zařazení Monasterio de Piedra; ověřit časy a vzdálenosti podle definitivní silniční navigace.
 - Stav plateb/storen nelze odvodit jen ze stavu rezervace. Nezveřejňovat jejich privátní detaily.
 
-## 9. Pravidla pro další práci a aktualizace
+## 9. Stav testování, nasazení a známé problémy
 
-1. Na začátku nového chatu vždy nejprve načíst **nejnovější `PROJECT_STATUS.md` z větve `main`**, poté ověřit skutečnou podobu relevantních souborů (`index.html`, repo, deploy). Pokud je rozpor, nepřepisovat schválené skutečnosti a rozpor výslovně popsat.
+**Ověřeno při zavedení dokumentace 16. 12. 2026:**
+- GitHub `main/index.html` obsahuje **verzi 4.2** a Git blob `7b43be0ceb1540495975f8c13e1e8d40b203afd4`.
+- Obsah souboru vykazuje **7 hlavních ubytovacích karet, 1 alternativní kartu, 6 hlavních mapových úseků a samostatnou černou alternativní trasu**.
+- Poslední předchozí nasazení dokumentace (commit `3d28eaa`) i nasazení verze 4.2 (commit `a240c6a`) mají na GitHub Actions výsledek **completed/success**.
+- Tento dokumentační úkol nevyžaduje změnu `index.html`. Po jeho dokončení je třeba znovu ověřit, že blob `index.html` zůstal shodný. Dokumentační commity mohou také spustit GitHub Pages build.
+
+**Netestováno / nelze vyvozovat:**
+- Neproběhl nový vizuální a interakční test funkčnosti mapy na skutečném desktopovém a mobilním prohlížeči.
+- Není průběžně ověřena dostupnost externích mapových dlaždic, routovacího API, fotografií či všech externích odkazů.
+- Úspěšný Pages build není důkaz plné uživatelské funkčnosti.
+
+**Známá omezení a rizika:**
+- Veřejná služba OSRM může být nedostupná; pak aplikace použije náhradní, ne nutně silniční spojnici.
+- Některé hlavní značky ubytování jsou orientačně umístěny podle měst, nikoli přesných adres.
+- Dvě rezervace na noc 8.–9. 5. musí zůstat alternativami, dokud uživatel nerozhodne; hrozí duplicitní skutečné náklady, ale alternativa se do souhrnu webu záměrně nezapočítává.
+- Projekt je veřejný; dokumentace není tajná. Není zaručeno, že přímé URL markdownových souborů nebudou na GitHub Pages přístupné.
+
+## 10. Pravidla pro další práci a aktualizace
+
+1. Na začátku nové úlohy vždy nejprve načíst **`AGENTS.md` a nejnovější `PROJECT_STATUS.md` i `CHANGELOG.md` z větve `main`**, poté ověřit skutečnou podobu relevantních souborů (`index.html`, repo, deploy). Pokud je rozpor, nepřepisovat schválené skutečnosti a rozpor výslovně popsat.
 2. Před úpravou webu přečíst aktuální `index.html`, nepracovat se starou staženou verzí. Nepřepisovat soubor bez aktuálního Git SHA. Zachovat staré funkce.
 3. Po každé významné úpravě: provést cílené kontroly, commit, znovu přečíst z GitHubu; zkontrolovat GitHub Pages Actions. Rozlišovat „uloženo do GitHubu“, „nasazení úspěšné“ a „ověřeno v prohlížeči“.
 4. **Bez změny schválení** neprovádět re-design, změnu hlavních noclehů, přesuny dnů ani odstraňování aktivit. Alternativní možnosti vždy evidovat odděleně od hlavního plánu a rozpočtu.
-5. Při dokončení významného úkolu **aktualizovat tento jediný `PROJECT_STATUS.md`**: datum, stav a verzi, rozhodnutí, dokončenou práci, změněné soubory/SHA, neměnné části, zamítnuté varianty, otevřené body a nejbližší krok. Udržovat jediný autoritativní dokument; nevytvářet paralelní `PROJECT_STATUS_v2.md` apod.
+5. Při dokončení významného úkolu **aktualizovat tento jediný `PROJECT_STATUS.md` a zaznamenat provedené změny do `CHANGELOG.md`**: datum, stav a verzi, rozhodnutí, dokončenou práci, změněné soubory/SHA, neměnné části, zamítnuté varianty, otevřené body a nejbližší krok. Udržovat jediný autoritativní dokument; nevytvářet paralelní `PROJECT_STATUS_v2.md` apod.
 6. Při nedostupnosti zápisu připravit úplný text aktualizace pro ruční uložení a přiznat, že nebyla publikována.
 7. Repo i tento dokument jsou veřejné. **Nikdy nepublikovat kompletní potvrzení Bookingu, PIN, číslo rezervace, přístupové kódy, privátní e-mail, platební data nebo identitu rezervující osoby.**
 
-## 10. Nejbližší další krok
+## 11. Nejbližší další krok
 
 Po inicializaci ověřit při další úpravě aktuální funkcionalitu webu v mobilním a desktopovém prohlížeči (hlavně mapu a černou alternativní trasu), následně pokračovat v plánování nezávazně doplněných aktivit a rozhodnutí mezi dvěma ubytováními na noc **8.–9. května 2027**, až jej uživatel učiní. **Bez nového pokynu neměnit žádné rezervace ani hlavní itinerář.**
 
 ---
 *Historie PROJECT_STATUS:*  
 - **2026-12-16, v1.0:** první inicializace; stav zdrojového kódu a posledního nasazení ověřen proti GitHubu.
+- **2026-12-16, v1.1:** doplněna ověřená architektura, nové kořenové soubory AGENTS.md a CHANGELOG.md, stav testování/nasazení a známá omezení; webový zdroj zůstává v4.2.
